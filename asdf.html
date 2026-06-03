@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG Academy.com</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================
+        GLOBAL & VARIABLES
+        ========================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --primary: #6c2bd9;
+            --primary-hover: #551db8;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(180deg,#ffffff 0%, #fbfbff 50%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* subtle entrance animation used across cards */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================
+        NAVBAR
+        ========================= */
+        nav {
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* =========================
+        HERO
+        ========================= */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 5%;
+            gap: 40px;
+            background: linear-gradient(180deg, rgba(108,43,217,0.06), transparent 60%);
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(36px, 4vw, 56px);
+            line-height: 1.15;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .hero-text span {
+            color: var(--primary);
+        }
+
+        .hero-text p {
+            margin-top: 20px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: clamp(16px, 1.2vw, 18px);
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .primary-btn {
+            background: linear-gradient(90deg,var(--primary), #8b5cf6);
+            color: white;
+            box-shadow: 0 6px 20px rgba(108,43,217,0.12);
+        }
+
+        .primary-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 43, 217, 0.2);
+        }
+
+        .secondary-btn {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(108, 43, 217, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            border-radius: 18px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+            transform: translateZ(0);
+            transition: transform 0.6s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-image img:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 30px 60px rgba(15,23,42,0.18); }
+
+        /* =========================
+        STATS
+        ========================= */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 40px 5%;
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .stat-box h2 {
+            font-size: clamp(28px, 3.5vw, 42px);
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .stat-number { font-size: clamp(28px, 4vw, 48px); font-weight: 900; color: var(--primary); }
+
+        .stat-box p {
+            margin-top: 5px;
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* =========================
+        SEARCH
+        ========================= */
+        .search-section {
+            padding: 40px 5% 10px 5%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #f3f4f6;
+            font-size: 16px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box:focus {
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 43, 217, 0.15);
+        }
+
+        /* =========================
+        SECTION TITLE
+        ========================= */
+        section[id] {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(28px, 3vw, 38px);
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        /* =========================
+        FEATURES
+        ========================= */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #6c2bd9, #8b5cf6);
+            color: white;
+            padding: 30px;
+            border-radius: 14px;
+            transition: var(--transition);
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .feature-card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card .icon {
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(108, 43, 217, 0.25);
+        }
+
+        /* =========================
+        COURSES
+        ========================= */
+        .courses {
+            background: var(--bg-light);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .course-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .course-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .course-content p {
+            margin: 10px 0 20px 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .price {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price h4 {
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .price .btn {
+            padding: 10px 18px;
+            font-size: 14px;
+        }
+
+        /* =========================
+        LIVE CLASS
+        ========================= */
+        .live-class {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .live-video {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .live-video iframe {
+            width: 100%;
+            height: 315px;
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .live-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .live-content h2 {
+            font-size: clamp(26px, 2.5vw, 36px);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .live-content p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        /* =========================
+        TESTIMONIALS
+        ========================= */
+        .testimonials {
+            background: var(--primary);
+            color: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .testimonial-card {
+            background: white;
+            color: var(--text-dark);
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .section-title {
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 6px;
+            background: linear-gradient(90deg,var(--primary), #8b5cf6);
+            margin: 14px auto 0 auto;
+            border-radius: 6px;
+            opacity: 0.95;
+        }
+
+        .testimonial-card h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .testimonial-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* =========================
+        FOOTER
+        ========================= */
+        footer {
+            background: #111827;
+            color: white;
+            padding: 60px 5% 30px 5%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-grid h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .footer-grid h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #9ca3af;
+        }
+
+        .footer-grid p {
+            color: #9ca3af;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .footer-grid ul {
+            list-style: none;
+        }
+
+        .footer-grid li {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #9ca3af;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #374151;
+            background: #1f2937;
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer-grid .btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #1f2937;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* =========================
+        POPUP MODALS & NEW BATCH OVERLAY
+        ========================= */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 15px;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            animation: modalFade 0.3s ease;
+        }
+
+        /* Dedicated Batch Modal System */
+        .batch-modal-content {
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            gap: 0px;
+        }
+
+        /* hide native scrollbar but keep scrolling functionality */
+        .batch-modal-content {
+            -ms-overflow-style: none; /* IE, Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .batch-modal-content::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+        .batch-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .batch-hero {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .batch-hero-left {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .batch-hero-left h1 {
+            font-size: 28px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .batch-hero-right {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .batch-hero-right img {
+            width: 100%;
+            max-height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .batch-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-card {
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .info-card h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        @keyframes modalFade {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .popup-content input,
+        .popup-content textarea {
+            padding: 12px;
+            font-size: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            outline: none;
+            width: 100%;
+        }
+
+        .popup-content input:focus,
+        .popup-content textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .popup-content textarea {
+            height: 80px;
+            resize: none;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 3px;       /* Pushes it up near the top edge */
+            right: 3px;     /* Pushes it toward the right edge */
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;   /* Keeps it floating securely on top */
+            transition: var(--transition);
+        }
+        
+
+        /* =========================
+        FLOATING ACTIONS
+        ========================= */
+        .floating-contact-wrap {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 9998;
+        }
+
+        .floating-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: var(--transition);
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.08) translateY(-2px);
+        }
+
+        .floating-call { background: #007bff; }
+        .floating-whatsapp { background: #25d366; }
+
+        /* =========================
+        RESPONSIVE MEDIA QUERIES
+        ========================= */
+        @media(max-width: 900px) {
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 0;
+                gap: 20px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+                transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            nav ul.active { left: 0; }
+            .menu-btn { display: block; }
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 40px 5%;
+                gap: 30px;
+            }
+            .hero-buttons { justify-content: center; }
+            .hero-image img { max-width: 80%; }
+            .stats { gap: 15px; padding: 30px 5%; }
+            .live-class { flex-direction: column; gap: 30px; }
+            .live-video, .live-content { width: 100%; }
+        }
+
+        @media(max-width: 480px) {
+            .stats { grid-template-columns: 1fr; gap: 20px; }
+            .hero-image img { max-width: 100%; }
+            .floating-contact-wrap { bottom: 15px; right: 15px; gap: 8px; }
+            .floating-btn { width: 46px; height: 46px; font-size: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">MG Academy</div>
+        <ul id="menu">
+            <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+            <li><a href="#courses" onclick="toggleMenu()">Courses</a></li>
+            <li><a href="#features" onclick="toggleMenu()">Features</a></li>
+            <li><a href="#live" onclick="toggleMenu()">Live Classes</a></li>
+            <li><a href="#footer" onclick="toggleMenu()">Contact</a></li>
+        </ul>
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Area's Most Affordable <span>Quality Institute</span></h1>
+            <p>Offline classes, comprehensive study notes, structured test series, experienced faculty guidance, and dedicated interactive doubt solving setups.</p>
+            <div class="hero-buttons">
+                <button class="btn primary-btn" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Start Learning</button>
+                <button class="btn secondary-btn" onclick="scrollCourses()">Explore Courses</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="MG Academy Hub">
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-box">
+            <h2 class="stat-number" data-target="200">0</h2>
+            <p>Students</p>
+        </div>
+        <div class="stat-box">
+            <h2 class="stat-number" data-target="10">0</h2>
+            <p>Teachers</p>
+        </div>
+        <div class="stat-box">
+            <h2 class="stat-number" data-target="100">0%</h2>
+            <p>Support Satisfaction</p>
+        </div>
+    </section>
+
+    <div class="search-section">
+        <input type="text" class="search-box" id="searchInput" placeholder="Search Courses..." onkeyup="searchCourses()">
+    </div>
+
+    <section class="features" id="features">
+        <h2 class="section-title">Why Students Love Us</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .5-4.5 3L19 20l-7-4-7 4 1.5-8.5L2 8.5 8 8 11 2z"></path></svg>
+                </div>
+                <h2>Offline Classes</h2>
+                <p>Interactive offline classes with hands-on practical sessions and smaller batches.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-3-3.87"></path><path d="M4 21v-2a4 4 0 0 1 3-3.87"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+                <h2>Top Teachers</h2>
+                <p>Experienced faculty focused on concept clarity and exam strategies.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </div>
+                <h2>Live Monitoring</h2>
+                <p>Track progress with regular assessments and personalized feedback.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 3v4"></path><path d="M8 3v4"></path></svg>
+                </div>
+                <h2>Test Series</h2>
+                <p>Weekly mock tests and detailed solutions to build speed and accuracy.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="courses" id="courses">
+        <h2 class="section-title">Popular Courses</h2>
+        <div class="course-grid">
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=80" alt="Class 9 Batch">
+                <div class="course-content">
+                    <h3>Class 9th Batch</h3>
+                    <p>40+ Students Enrolled</p>
+                    <div class="price">
+                        <h4>₹1199</h4>
+                        <button class="btn primary-btn" onclick="openBatch('Class 9th Ultimate Batch', '12 Months', '₹1199', 'Physics, Chemistry, Mathematics, Social-science, English', '93.jpg.jpeg')">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Class 10 Batch">
+                <div class="course-content">
+                    <h3>Class 10th Batch</h3>
+                    <p>40+ Students Enrolled</p>
+                    <div class="price">
+                        <h4>₹1199</h4>
+                        <button class="btn primary-btn" onclick="openBatch('Class 10th Master Course', '12 Months', '₹1199', 'Physics, Chemistry, Biology, Mathematics, Social-science, English', '10.jpg.jpeg')">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=800&q=80" alt="Class 11 Batch">
+                <div class="course-content">
+                    <h3>Class 11th Batch</h3>
+                    <p>140+ Students Enrolled</p>
+                    <div class="price">
+                        <h4>₹1299</h4>
+                        <button class="btn primary-btn" onclick="openBatch('Class 11th Batch', '12 Months', '₹1299', 'Physics, Chemistry, Biology, Mathematics, English', '11.jpg.jpeg')">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="Class 12 Batch">
+                <div class="course-content">
+                    <h3>Class 12th Batch</h3>
+                    <p>40+ Students Enrolled</p>
+                    <div class="price">
+                        <h4>₹1299</h4>
+                        <button class="btn primary-btn" onclick="openBatch('Class 12th Batch', '9 Months', '₹1299', 'English, Mathematics, Biology, Physics, Chemistry', '121.jpg.jpeg')">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="live-class" id="live">
+        <div class="live-video">
+            <iframe src="https://www.youtube.com/embed/Ke90Tje7VS0"></iframe>
+        </div>
+        <div class="live-content">
+            <h2>Learn from Area's Top Faculty</h2>
+            <p>Hurry up and step into the premier educational circle around. Choose MG Academy—"A Place Of Quality And Trust".</p>
+            <button class="btn primary-btn" onclick="openLiveForm()">Join Live Class</button>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <br>
+        <h2 class="section-title">Student Testimonials</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <h2>Aman</h2>
+                <p>"Amazing teachers, wonderful classroom environment, and highly affordable pricing schedules."</p>
+            </div>
+            <div class="testimonial-card">
+                <h2>Priya</h2>
+                <p>"The teachers take care of every single student. Easily the best coaching institute."</p>
+            </div>
+            <div class="testimonial-card">
+                <h2>Rahul</h2>
+                <p>"Top quality resource ecosystem here in Machhlishahar. Extremely satisfied!"</p>
+            </div>
+        </div>
+        <br>
+    </section>
+
+    <footer id="footer">
+        <div class="footer-grid">
+            <div>
+                <h1>MG Academy</h1>
+                <p>"If you can dream it, you can do it."</p>
+            </div>
+            <div>
+                <h3>Courses</h3>
+                <ul>
+                    <li><a href="#courses">CLASS 9TH</a></li>
+                    <li><a href="#courses">CLASS 10TH</a></li>
+                    <li><a href="#courses">CLASS 11TH</a></li>
+                    <li><a href="#courses">CLASS 12TH</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#home">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#footer">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Newsletter</h3>
+                <input type="email" placeholder="Enter Email" class="footer-input">
+                <button class="btn primary-btn">Subscribe</button>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 MG Academy. All Rights Reserved.
+        </div>
+    </footer>
+
+    <div class="popup" id="batchDetailsPopup">
+        <div class="popup-content batch-modal-content">
+            <span class="close-btn" onclick="closeBatchModal()">&times;</span>
+            <div class="batch-header">Maa Gayatri Academy</div>
+            <div class="batch-hero">
+                <div class="batch-hero-left">
+                    <h1 id="m-title">Batch Title</h1>
+                    <p style="font-size: 14px; color: var(--text-muted);">Top tier classes paired with exceptional faculty resources to consistently provide elite educational marks.</p>
+                </div>
+                <div class="batch-hero-right">
+                    <img id="m-img" src="" alt="Batch Image">
+                </div>
+            </div>
+            <div class="batch-info-grid">
+                <div class="info-card">
+                    <h4>Duration</h4>
+                    <p id="m-duration">-</p>
+                </div>
+                <div class="info-card">
+                    <h4>Fees</h4>
+                    <p id="m-fees">-</p>
+                </div>
+                <div class="info-card">
+                    <h4>Subjects</h4>
+                    <p id="m-subjects">-</p>
+                </div>
+                <div class="info-card">
+                    <h4>Batch Features</h4>
+                    <p>Individualized Support<br>PDF Resource Libraries<br>Weekly Practice Tests<br>Active Live Tracking</p>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn primary-btn" style="width: 100%; padding: 14px;" onclick="openEnrollForm()">Enroll Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup" id="enrollFormPopup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closeEnrollForm()">&times;</span>
+            <h2>Enrollment Form</h2>
+            <input type="text" id="name" placeholder="Enter Name">
+            <input type="text" id="studentClass" placeholder="Enter Class">
+            <input type="text" id="phone" placeholder="Enter Phone Number">
+            <input type="email" id="email" placeholder="Enter Email">
+            <textarea id="address" placeholder="Enter Address"></textarea>
+            <button class="btn primary-btn" onclick="sendWhatsApp()">Submit Registration</button>
+        </div>
+    </div>
+
+    <div class="popup" id="livePopup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closeLiveForm()">&times;</span>
+            <h2>Join Live Class</h2>
+            <input type="text" id="liveName" placeholder="Enter Name">
+            <input type="text" id="liveClass" placeholder="Enter Class">
+            <input type="text" id="livePhone" placeholder="Enter Phone Number">
+            <input type="email" id="liveEmail" placeholder="Enter Email">
+            <textarea id="liveAddress" placeholder="Enter Address"></textarea>
+            <button class="btn primary-btn" onclick="sendLiveWhatsApp()">Submit Form</button>
+        </div>
+    </div>
+
+    <div class="floating-contact-wrap">
+        <a href="tel:+919616320500" class="floating-btn floating-call" title="Call Us">📞</a>
+        <a href="https://wa.me/919616320500?text=Hello%20MG%20Academy%2C%20I%20have%20a%20query." target="_blank" class="floating-btn floating-whatsapp" title="Message Us on WhatsApp">💬</a>
+    </div>
+
+    <script>
+        let currentBatchTitle = ""; // Global reference for messaging
+
+        // Animate stat numbers when visible
+        function animateStats() {
+            const nums = document.querySelectorAll('.stat-number');
+            nums.forEach(el => {
+                const target = parseInt(el.getAttribute('data-target')) || 0;
+                let start = 0;
+                const duration = 1200;
+                const step = Math.ceil(target / (duration / 30));
+                const ticker = setInterval(() => {
+                    start += step;
+                    if (start >= target) { start = target; clearInterval(ticker); }
+                    // if the element originally shows percent, append %
+                    if (el.parentElement.querySelector('p').innerText.toLowerCase().includes('support')) {
+                        el.innerText = start + '%';
+                    } else {
+                        el.innerText = start;
+                    }
+                }, 30);
+            });
+        }
+
+        // Simple intersection observer to trigger stat animation once
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { animateStats(); statObserver.disconnect(); }
+            });
+        }, { threshold: 0.4 });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const stats = document.querySelector('.stats'); if (stats) statObserver.observe(stats);
+        });
+
+        /* MOBILE MENU TOGGLE */
+        function toggleMenu() {
+            const menu = document.getElementById("menu");
+            if (window.innerWidth <= 900) {
+                menu.classList.toggle("active");
+            }
+        }
+
+        /* LIVE COURSE SEARCH FILTER */
+        function searchCourses() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let cards = document.querySelectorAll(".course-card");
+            cards.forEach(card => {
+                let title = card.querySelector("h3").innerText.toLowerCase();
+                card.style.display = title.includes(input) ? "flex" : "none";
+            });
+        }
+
+        function scrollCourses() {
+            document.getElementById("courses").scrollIntoView({ behavior: "smooth" });
+        }
+
+        /* LIVE FORM CONTROLLERS */
+        function openLiveForm() { document.getElementById("livePopup").style.display = "flex"; }
+        function closeLiveForm() { document.getElementById("livePopup").style.display = "none"; }
+
+        function sendLiveWhatsApp() {
+            let name = document.getElementById("liveName").value;
+            let studentClass = document.getElementById("liveClass").value;
+            let phone = document.getElementById("livePhone").value;
+            let email = document.getElementById("liveEmail").value;
+            let address = document.getElementById("liveAddress").value;
+            let whatsappNumber = "919616320500";
+
+            if(!name || !phone) { alert("Please fill in your Name and Phone details."); return; }
+
+            let message = `Live Class Joining Request\n\nName: ${name}\nClass: ${studentClass}\nPhone: ${phone}\nEmail: ${email}\nAddress: ${address}`;
+            let url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        /* NEW INTEGRATED MODAL BATCH ENGINE (FIXES PHONES) */
+        function openBatch(title, duration, fees, subjects, image) {
+            currentBatchTitle = title; // Capture title for registration form
+            
+            document.getElementById("m-title").innerText = title;
+            document.getElementById("m-duration").innerText = duration;
+            document.getElementById("m-fees").innerText = fees;
+            document.getElementById("m-subjects").innerText = subjects;
+            document.getElementById("m-img").src = image;
+
+            document.getElementById("batchDetailsPopup").style.display = "flex";
+        }
+
+        function closeBatchModal() {
+            document.getElementById("batchDetailsPopup").style.display = "none";
+        }
+
+        function openEnrollForm() {
+            document.getElementById("enrollFormPopup").style.display = "flex";
+        }
+
+        function closeEnrollForm() {
+            document.getElementById("enrollFormPopup").style.display = "none";
+        }
+
+        function sendWhatsApp() {
+            let name = document.getElementById("name").value;
+            let studentClass = document.getElementById("studentClass").value;
+            let phone = document.getElementById("phone").value;
+            let email = document.getElementById("email").value;
+            let address = document.getElementById("address").value;
+            let whatsappNumber = "919616320500";
+            
+            if(!name || !phone) { alert("Please complete Name and Contact Fields."); return; }
+            
+            let message = `New Admission Request\n\nBatch: ${currentBatchTitle}\nName: ${name}\nClass: ${studentClass}\nPhone: ${phone}\nEmail: ${email}\nAddress: ${address}`;
+            let url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+    </script>
+</body>
+</html>
